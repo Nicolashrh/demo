@@ -1,0 +1,33 @@
+server:
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: demo
+  datasource:
+    url: jdbc:h2:mem:nexus_games;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  hateoas:
+    use-hal-as-default-json-media-type: true
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,https://nexus-store-app-rust.vercel.app,https://nicolashrh.github.io
+  jwt:
+    secret: ${JWT_SECRET:cambia-este-secreto-por-uno-propio-de-al-menos-32-caracteres}
+    access-minutes: 15
+    refresh-days: 7
+  admin:
+    name: Administrador
+    email: ${ADMIN_EMAIL:admin@nexus.cl}
+    password: ${ADMIN_PASSWORD:Admin12345}

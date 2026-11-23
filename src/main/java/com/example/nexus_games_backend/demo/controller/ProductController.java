@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.nexus_games_backend.demo.assembler.ProductModelAssembler;
+import com.example.nexus_games_backend.demo.dto.ProductPatchRequest;
 import com.example.nexus_games_backend.demo.dto.ProductRequest;
 import com.example.nexus_games_backend.demo.dto.ProductResponse;
 import com.example.nexus_games_backend.demo.service.ProductService;
@@ -29,7 +31,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/products")
+@RequestMapping("/api/v1/products")
 @Tag(name = "Productos", description = "Catálogo: lectura pública; crear, editar y borrar solo ADMIN")
 public class ProductController {
 
@@ -67,6 +69,13 @@ public class ProductController {
     @Operation(summary = "Actualiza un producto (ADMIN)")
     public EntityModel<ProductResponse> update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) {
         return assembler.toModel(service.update(id, request));
+    }
+
+    @PatchMapping("/{id}")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Actualiza solo los campos enviados de un producto (ADMIN)")
+    public EntityModel<ProductResponse> patch(@PathVariable Long id, @Valid @RequestBody ProductPatchRequest request) {
+        return assembler.toModel(service.patch(id, request));
     }
 
     @DeleteMapping("/{id}")

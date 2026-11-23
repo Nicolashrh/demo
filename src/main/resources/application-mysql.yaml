@@ -1,0 +1,14 @@
+# Perfil "mysql": usa una base MySQL real (es el que usa Docker).
+# Actívalo con SPRING_PROFILES_ACTIVE=mysql o  -Dspring-boot.run.profiles=mysql
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/nexus_games?createDatabaseIfNotExist=true&serverTimezone=UTC}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+  h2:
+    console:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: update

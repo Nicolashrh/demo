@@ -1,0 +1,23 @@
+# Perfil "neon": base de datos PostgreSQL en la nube (Neon). Es el que usa Render.
+# Variables necesarias: DB_URL, DB_USER, DB_PASSWORD  (ver DEPLOY.md)
+server:
+  port: ${PORT:8080}                 # Render entrega el puerto en la variable PORT
+  forward-headers-strategy: framework # detrás del proxy de Render, los links y Swagger usan https
+
+spring:
+  datasource:
+    url: ${DB_URL}                   # jdbc:postgresql://HOST/BASE?sslmode=require
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5           # el plan gratis de Neon tiene pocas conexiones
+      minimum-idle: 1
+      connection-timeout: 30000      # Neon puede tardar unos segundos en "despertar"
+      max-lifetime: 240000
+  h2:
+    console:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: update

@@ -1,0 +1,39 @@
+# Levanta MySQL + la API de Nexus Games:   docker compose up --build
+services:
+  db:
+    image: mysql:8.4
+    container_name: nexus-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: nexus_games
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-nexus_root_pass}
+    ports:
+      - "3307:3306"   # 3307 en tu PC para no chocar con un MySQL local; dentro de Docker sigue siendo 3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api:
+    build: .
+    container_name: nexus-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      DB_URL: jdbc:mysql://db:3306/nexus_games?serverTimezone=UTC
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-nexus_root_pass}
+      JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-por-uno-propio-de-al-menos-32-caracteres}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@nexus.cl}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin12345}
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:

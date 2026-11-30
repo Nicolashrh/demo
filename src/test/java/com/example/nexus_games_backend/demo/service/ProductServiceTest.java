@@ -34,7 +34,7 @@ class ProductServiceTest {
     private ProductService service;
 
     private Product sample() {
-        return new Product(1L, "Figura", "Descripción", 15000, "http://imagen.test/1.jpg");
+        return new Product(1L, "Figura", "Descripción", 15000, "http://imagen.test/1.jpg", "Acción");
     }
 
     @Test
@@ -60,7 +60,7 @@ class ProductServiceTest {
     void create_guardaElProductoConLosDatosDelRequest() {
         when(repository.save(any(Product.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        service.create(new ProductRequest("Figura", "Descripción", 15000, "http://imagen.test/1.jpg"));
+        service.create(new ProductRequest("Figura", "Descripción", 15000, "http://imagen.test/1.jpg", "Acción"));
 
         ArgumentCaptor<Product> captor = ArgumentCaptor.forClass(Product.class);
         verify(repository).save(captor.capture());
@@ -74,7 +74,7 @@ class ProductServiceTest {
         when(repository.findById(1L)).thenReturn(Optional.of(sample()));
         when(repository.save(any(Product.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        Product result = service.update(1L, new ProductRequest("Nuevo nombre", "Otra descripción", 20000, "http://imagen.test/2.jpg"));
+        Product result = service.update(1L, new ProductRequest("Nuevo nombre", "Otra descripción", 20000, "http://imagen.test/2.jpg", "Acción"));
 
         assertThat(result.getId()).isEqualTo(1L);
         assertThat(result.getName()).isEqualTo("Nuevo nombre");
@@ -106,7 +106,7 @@ class ProductServiceTest {
         when(repository.findById(1L)).thenReturn(Optional.of(sample()));
         when(repository.save(any(Product.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        Product result = service.patch(1L, new ProductPatchRequest(null, null, 20000, null));
+        Product result = service.patch(1L, new ProductPatchRequest(null, null, 20000, null, null));
 
         assertThat(result.getPrice()).isEqualTo(20000);              // el único campo enviado cambia
         assertThat(result.getName()).isEqualTo("Figura");            // el resto queda igual

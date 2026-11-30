@@ -56,6 +56,9 @@ public class ProductService {
         if (request.image() != null) {
             product.setImage(request.image());
         }
+        if (request.category() != null) {
+            product.setCategory(request.category());
+        }
         return repository.save(product);
     }
 
@@ -68,5 +71,6 @@ public class ProductService {
         product.setDescription(request.description());
         product.setPrice(request.price());
         product.setImage(request.image());
+        product.setCategory(request.category());
     }
 }

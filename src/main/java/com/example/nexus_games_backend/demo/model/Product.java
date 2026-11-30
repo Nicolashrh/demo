@@ -34,4 +34,7 @@ public class Product {
 
     @Column(length = 1000)
     private String image;
+
+    @Column(length = 60)
+    private String category;
 }

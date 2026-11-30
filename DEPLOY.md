@@ -20,7 +20,7 @@ Las claves van SOLO en variables de entorno de Render. Nunca las subas a GitHub.
 
 ## 2. Render (backend con Docker)
 
-1. Sube este proyecto a GitHub (`render.yaml` debe quedar en la raíz del repositorio).
+1. Sube este proyecto a GitHub (`render.yaml` está en la raíz del repositorio (este proyecto es un monorepo: `backend/` y `frontend/`)).
 2. En Render: **New > Blueprint**, elige el repositorio y completa `DB_URL`, `DB_USER`,
    `DB_PASSWORD`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`. `JWT_SECRET` se genera solo. Aplica.
 3. Al terminar tendrás una URL como `https://nexus-games-api.onrender.com`:

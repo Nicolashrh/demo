@@ -18,5 +18,8 @@ public record ProductRequest(
         Integer price,
 
         @Size(max = 1000, message = "La URL de la imagen es demasiado larga")
-        String image) {
+        String image,
+
+        @Size(max = 60, message = "La categoría no puede superar los 60 caracteres")
+        String category) {
 }
